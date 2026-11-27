@@ -1,0 +1,48 @@
+package com.phoenix.eventregistrationscreen_flojemon;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    public static final String EXTRA_NAME =
+            "com.example.campusevents.EXTRA_NAME";
+
+    public static final String EXTRA_EMAIL =
+            "com.example.campusevents.EXTRA_EMAIL";
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        EditText emailInput = findViewById(R.id.etEmail);
+        TextView statusText = findViewById(R.id.tvStatus);
+        Button registerButton = findViewById(R.id.btnRegister);
+
+        registerButton.setOnClickListener(v -> {
+
+            String email = emailInput.getText().toString().trim();
+
+            if (email.isEmpty()) {
+                statusText.setText("Enter your student email first.");
+                return;
+            }
+
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    RegistrationDetailsActivity.class
+            );
+
+            intent.putExtra(EXTRA_NAME, "Event Participant");
+            intent.putExtra(EXTRA_EMAIL, email);
+
+            startActivity(intent);
+        });
+    }
+}
